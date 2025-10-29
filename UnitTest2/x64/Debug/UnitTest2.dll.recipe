@@ -2,10 +2,10 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>D:\university\gitpr6.1rek\x64\Debug\gitpr6.1rek.exe</FullPath>
+      <FullPath>D:\university\pr6.1rec\gitpr6.1rek\x64\Debug\gitpr6.1rek.exe</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>D:\university\gitpr6.1rek\x64\Debug\UnitTest2.dll</FullPath>
+      <FullPath>D:\university\pr6.1rec\gitpr6.1rek\x64\Debug\UnitTest2.dll</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

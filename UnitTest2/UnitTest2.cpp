@@ -10,22 +10,29 @@ namespace UnitTestRec
     {
     public:
 
-        TEST_METHOD(TestRecOnce)
+        TEST_METHOD(TestCountAndSum)
         {
-            int arr[] = { 5, 3, -2, 7, 10 };
-            int n = sizeof(arr) / sizeof(arr[0]);
+            int a[] = { 10, -3, 7, 0, 5, 8, -2, 15, 20, 1, -5, 3, 4, 6, -1, 25, 9, 11, 0, 12 };
+            int n = sizeof(a) / sizeof(a[0]);
             int count = 0, sum = 0;
 
-            rec(arr, n, 0, count, sum);
+            countAndSum(a, n, count, sum);
 
-            Assert::AreEqual(2, count);
-            Assert::AreEqual(10, sum);
+            Assert::AreEqual(11, count);
+            Assert::AreEqual(93, sum);
+        }
 
-            Assert::AreEqual(5, arr[0]);
-            Assert::AreEqual(0, arr[1]);
-            Assert::AreEqual(-2, arr[2]);
-            Assert::AreEqual(0, arr[3]);
-            Assert::AreEqual(10, arr[4]);
+        TEST_METHOD(TestReplaceWithZero)
+        {
+            int a[] = { 10, -3, 7, 0, 5, 8, -2, 15, 20, 1, -5, 3, 4, 6, -1, 25, 9, 11, 0, 12 };
+            int expected[] = { 10, -3, 0, 0, 0, 8, -2, 0, 0, 0, -5, 0, 0, 0, -1, 25, 0, 0, 0, 0 };
+            int n = sizeof(a) / sizeof(a[0]);
+
+            replaceWithZero(a, n);
+
+            for (int i = 0; i < n; i++) {
+                Assert::AreEqual(expected[i], a[i]);
+            }
         }
     };
 }

@@ -3,44 +3,64 @@
 
 #include <iostream>
 #include <iomanip>
-#include <ctime>
 #include <cstdlib>
+#include <ctime>
 using namespace std;
 
-const int SIZE = 20;
+bool checkCriterion(int value, int index) {
+    return (value > 0 && index % 5 != 0);
+}
 
-void rec(int a[], int n, int i, int& count, int& sum) {
-    if (i >= n) return;
+void generateArray(int a[], int size, int minVal, int maxVal, int i = 0) {
+    if (i >= size) return;
+    a[i] = minVal + rand() % (maxVal - minVal + 1);
+    generateArray(a, size, minVal, maxVal, i + 1);
+}
 
-    if (a[i] > 0 && a[i] % 5 != 0) {
+void printArray(const int a[], int size, int i = 0) {
+    if (i >= size) {
+        cout << endl;
+        return;
+    }
+    cout << setw(4) << a[i];
+    printArray(a, size, i + 1);
+}
+
+void countAndSum(const int a[], int size, int& count, int& sum, int i = 0) {
+    if (i >= size) return;
+    if (checkCriterion(a[i], i)) {
         count++;
         sum += a[i];
-        a[i] = 0;
     }
+    countAndSum(a, size, count, sum, i + 1);
+}
 
-    rec(a, n, i + 1, count, sum);
+void replaceWithZero(int a[], int size, int i = 0) {
+    if (i >= size) return;
+    if (checkCriterion(a[i], i))
+        a[i] = 0;
+    replaceWithZero(a, size, i + 1);
 }
 
 int main() {
-    srand(time(NULL));
+    srand(time(0));
 
+    const int SIZE = 20;
     int a[SIZE];
-    for (int i = 0; i < SIZE; i++)
-        a[i] = -20 + rand() % 71;
+    int count = 0, sum = 0;
+
+    generateArray(a, SIZE, -20, 50);
 
     cout << "Initial array:\n";
-    for (int i = 0; i < SIZE; i++)
-        cout << setw(4) << a[i];
-    cout << endl;
+    printArray(a, SIZE);
 
-    int count = 0, sum = 0;
-    rec(a, SIZE, 0, count, sum);
-
+    countAndSum(a, SIZE, count, sum);
     cout << "\nCount = " << count << ", Sum = " << sum << endl;
+
+    replaceWithZero(a, SIZE);
+
     cout << "Modified array:\n";
-    for (int i = 0; i < SIZE; i++)
-        cout << setw(4) << a[i];
-    cout << endl;
+    printArray(a, SIZE);
 
     return 0;
 }
